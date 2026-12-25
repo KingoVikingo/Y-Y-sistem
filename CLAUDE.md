@@ -33,5 +33,15 @@ Sistema de gestión para Yánez & Yánez. Aprendo mientras lo construyo.
 - Después de cada cambio, dime cómo probarlo.
 - Recuérdame hacer commits pequeños con mensajes claros.
 
+## Ciberseguridad
+- Aplica y explícame las buenas prácticas de OWASP.
+- Valida los datos en el servidor y en la base de datos, no solo en la pantalla.
+- Nunca subas claves ni contraseñas a GitHub; usa .env y ponlo en .gitignore.
+- Usa la autenticación de Supabase; no crees un login propio.
+- Activa Row Level Security en todas las tablas.
+- Da a cada usuario solo los permisos que necesita.
+- Evita innerHTML con datos escritos por usuarios (riesgo XSS).
+- Avísame de riesgos antes de hacer commit.
+
 ## Siguiente
 - Formulario oculto en dashboard.html (display:none + JS).
