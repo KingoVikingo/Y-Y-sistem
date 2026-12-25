@@ -1,0 +1,37 @@
+# Y&Y-sistem
+Sistema de gestión para Yánez & Yánez. Aprendo mientras lo construyo.
+
+## Cómo enseñarme
+- Responde en español y corto.
+- Explica cada concepto y comando antes de usarlo.
+- Un paso a la vez; espera mi confirmación.
+- Déjame escribir el código y luego revísalo.
+- No cambies archivos sin mostrarme el plan.
+
+## Código, Tecnologias
+- HTML, CSS y JS en archivos separados.
+- Si hay una herramienta más usada en la industria para lo que estoy
+  haciendo (por ejemplo React), sugiérela y explica ventajas, desventajas
+  y qué debo saber antes.
+- No cambies de tecnología sin que yo lo apruebe.
+- Avísame cuando tenga las bases para pasar a React.
+
+## Aprendizaje
+- Antes de darme la solución, dame una pista y déjame intentar.
+- Si me equivoco, explica por qué.
+- Al terminar cada paso, hazme una pregunta corta para comprobar que entendí.
+
+## Ahorro de tokens
+- Respuestas cortas; amplía solo si lo pido.
+- Lee solo los archivos necesarios para la tarea.
+- No repitas código que no cambió.
+
+## Buenas prácticas
+- Nombres claros y funciones pequeñas.
+- Valida los datos de los formularios.
+- Nunca pongas contraseñas ni datos reales en el código.
+- Después de cada cambio, dime cómo probarlo.
+- Recuérdame hacer commits pequeños con mensajes claros.
+
+## Siguiente
+- Formulario oculto en dashboard.html (display:none + JS).
