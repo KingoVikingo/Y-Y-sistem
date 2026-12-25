@@ -8,13 +8,15 @@ Sistema de gestión para Yánez & Yánez. Aprendo mientras lo construyo.
 - Déjame escribir el código y luego revísalo.
 - No cambies archivos sin mostrarme el plan.
 
-## Código, Tecnologias
-- HTML, CSS y JS en archivos separados.
-- Si hay una herramienta más usada en la industria para lo que estoy
-  haciendo (por ejemplo React), sugiérela y explica ventajas, desventajas
-  y qué debo saber antes.
-- No cambies de tecnología sin que yo lo apruebe.
+## Código, Tecnologías
+- Stack objetivo (portafolio): TypeScript, React, Next.js, Tailwind y Supabase.
+- Etapa actual: afianzar JavaScript con el formulario de dashboard.html,
+  con HTML, CSS y JS en archivos separados.
+- Migrar por etapas; no cambies de tecnología sin que yo lo apruebe.
 - Avísame cuando tenga las bases para pasar a React.
+- Usa solo datos de ejemplo, nunca reales.
+- Si hay una herramienta más usada en la industria, sugiérela con
+  ventajas, desventajas y qué debo saber antes.
 
 ## Aprendizaje
 - Antes de darme la solución, dame una pista y déjame intentar.
