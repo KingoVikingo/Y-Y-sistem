@@ -10,7 +10,7 @@ body{
 }
 .sidebar{
     width: 220px;
-    background-color: #1557b0;
+    background-color: #12343b;
     color: white;
     padding: 24px 16px;
     display: flex;
@@ -34,7 +34,7 @@ nav a{
     font-size: 14px;
 }
 nav a:hover{
-    background-color:  #1a73e8;
+    background-color: #2d6a6e;
 }
 .contenido{
     flex: 1 ;
@@ -94,4 +94,18 @@ nav a:hover{
 .barra-superior h1 {
     font-size: 20px;
     color: #333;
+}
+
+.tarjetas {
+    display: flex;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.tarjeta {
+    flex: 1;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
 }
