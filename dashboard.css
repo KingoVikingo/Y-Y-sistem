@@ -109,3 +109,31 @@ nav a:hover{
     border-radius: 8px;
     padding: 20px;
 }
+
+.accesos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.acceso {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 150px;
+    padding: 20px;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.acceso span {
+    font-size: 32px;
+}
+
+.acceso:hover {
+    border-color: #1a73e8;
+}
