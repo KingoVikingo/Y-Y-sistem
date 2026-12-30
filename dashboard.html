@@ -53,6 +53,37 @@
 </div>
         </div>
     </div>
+    <dialog class="modal" id="modal-proveedor" aria-labelledby="titulo-proveedor">
+    <form method="dialog">
+        <h2 id="titulo-proveedor">Nuevo proveedor</h2>
+
+        <label for="categoria">Categoría *</label>
+        <select id="categoria" name="categoria" required>
+            <option value="">Selecciona categoría</option>
+            <option value="lacteos">Lácteos</option>
+            <option value="carnicos">Cárnicos</option>
+            <option value="snacks">Snacks</option>
+            <option value="bebidas">Bebidas</option>
+        </select>
+
+        <label for="subcategoria">Subcategoría</label>
+        <input id="subcategoria" name="subcategoria" type="text" maxlength="50">
+
+        <label for="razon-social">Razón social *</label>
+        <input id="razon-social" name="razonSocial" type="text" maxlength="100" autocomplete="off" required>
+
+        <label for="celular">Celular *</label>
+        <input id="celular" name="celular" type="tel" pattern="[0-9]{7,15}" title="Entre 7 y 15 números" autocomplete="off" required>
+
+        <label for="correo">Correo</label>
+        <input id="correo" name="correo" type="email" autocomplete="off">
+
+        <div class="modal-botones">
+            <button type="button" class="btn-cancelar">Cancelar</button>
+            <button type="submit" class="btn-guardar">Guardar proveedor</button>
+        </div>
+    </form>
+</dialog>
     <script src="dashboard.js"></script>
 </body>
 

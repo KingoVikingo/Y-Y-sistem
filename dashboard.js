@@ -1,11 +1,12 @@
-const links = document.querySelectorAll("nav a")
-const contenido = document.querySelector(".contenido")
+const links = document.querySelectorAll("nav a");
+const contenido = document.querySelector(".contenido");
+const modal = document.querySelector("#modal-proveedor");
 
-links.forEach(function(link) {
-    link.addEventListener("click", function(e) {
+links.forEach(function (link) {
+    link.addEventListener("click", function (e) {
         e.preventDefault();
         const seccion = link.textContent;
-        
+
         if (seccion.includes("Proveedores")) {
             contenido.innerHTML = `
                 <div class="seccion-header">
@@ -20,28 +21,14 @@ links.forEach(function(link) {
         } else {
             contenido.innerHTML = "<h1>" + seccion + "</h1><p>Sección en construcción...</p>";
         }
-
-        document.addEventListener("click", function(e) {
-    if (e.target.classList.contains("btn-crear")) {
-        contenido.innerHTML += `
-            <div class="formulario-proveedor">
-                <h2>Nuevo Proveedor</h2>
-                <select class="campo" id="categoria">
-                    <option value="">Selecciona categoría</option>
-                    <option value="lacteos">🥛 Lácteos</option>
-                    <option value="carnicos">🥩 Cárnicos</option>
-                    <option value="snacks">🍿 Snacks</option>
-                    <option value="bebidas">🥤 Bebidas</option>
-                </select>
-                <input class="campo" id="subcategoria" type="text" placeholder="Subcategoría (ej: Quesos)">
-                <input class="campo" id="razon-social" type="text" placeholder="Razón social">
-                <input class="campo" id="celular" type="tel" placeholder="Celular de contacto">
-                <input class="campo" id="correo" type="email" placeholder="Correo electrónico">
-                <button class="btn-guardar">💾 Guardar proveedor</button>
-            </div>
-        `;
-    }
+    });
 });
 
-    });
+document.addEventListener("click", function (e) {
+    if (e.target.closest(".btn-crear, [data-abrir='proveedor']")) {
+        modal.showModal();
+    }
+    if (e.target.closest(".btn-cancelar")) {
+        modal.close();
+    }
 });
