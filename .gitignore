@@ -1,1 +1,4 @@
 Referencias/
+.claude/settings.local.json
+.agents/
+.claude/skills/
