@@ -47,3 +47,12 @@ img.avatar {
     align-items: center;
     gap: 8px;
 }
+
+#exp-datos h3 {
+    margin-top: 16px;
+    border-bottom: 1px solid #ddd;
+}
+
+#exp-datos .expediente {
+    margin: 8px 0;
+}

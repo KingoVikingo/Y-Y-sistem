@@ -88,6 +88,7 @@ formulario.addEventListener("submit", () => {
 modal.addEventListener("close", () => {
     editando = null;
     formulario.reset();
+    validarFechas();
     document.querySelector("#titulo-colaborador").textContent = "Nuevo colaborador";
 });
 
@@ -106,30 +107,47 @@ function formatearFecha(fecha) {
     return fecha ? fecha.split("-").reverse().join("/") : "—";
 }
 
+function crearSeccion([titulo, filas]) {
+    const lista = document.createElement("dl");
+    lista.className = "expediente";
+    for (const [nombre, valor] of filas) {
+        // ?? y la comparación conservan el 0 (menos de un año en la empresa)
+        lista.append(crearElemento("dt", nombre), crearElemento("dd", valor === "" ? "—" : valor ?? "—"));
+    }
+    return [crearElemento("h3", titulo), lista];
+}
+
 function abrirExpediente(persona) {
     const { fechaNacimiento, fechaIngreso, fechaSalida } = persona;
-    const filas = [
-        ["Cédula", persona.cedula || "—"],
-        ["Fecha de nacimiento", formatearFecha(fechaNacimiento)],
-        ["Edad", fechaNacimiento ? calcularAnios(fechaNacimiento) + " años" : "—"],
-        ["Celular", persona.celular || "—"],
-                ["Correo", persona.correo || "—"],
-        ["Emergencia", persona.emergenciaNombre || "—"],
-        ["Teléfono de emergencia", persona.emergenciaTelefono || "—"],
-        ["Estado civil", persona.estadoCivil || "—"],
-        ["Dirección", persona.direccion || "—"],
-                ["Tipo de sangre", persona.tipoSangre || "—"],
-        ["Condiciones o alergias", persona.alergias || "—"],
-        ["Cargo", persona.cargo],
-        ["Ingreso", formatearFecha(fechaIngreso)],
-        ["Años en la empresa", fechaIngreso ? calcularAnios(fechaIngreso, fechaSalida) : "—"],
-        ["Salida", formatearFecha(fechaSalida)]
+    const secciones = [
+        ["Datos personales", [
+            ["Cédula", persona.cedula],
+            ["Fecha de nacimiento", formatearFecha(fechaNacimiento)],
+            ["Edad", fechaNacimiento ? calcularAnios(fechaNacimiento) + " años" : ""],
+            ["Estado civil", persona.estadoCivil],
+            ["Dirección", persona.direccion]
+        ]],
+        ["Contacto", [
+            ["Celular", persona.celular],
+            ["Correo", persona.correo],
+            ["Emergencia", persona.emergenciaNombre],
+            ["Teléfono de emergencia", persona.emergenciaTelefono]
+        ]],
+        ["Información médica", [
+            ["Tipo de sangre", persona.tipoSangre],
+            ["Condiciones o alergias", persona.alergias]
+        ]],
+        ["Datos laborales", [
+            ["Cargo", persona.cargo],
+            ["Estado", fechaSalida ? "Inactivo" : "Activo"],
+            ["Ingreso", formatearFecha(fechaIngreso)],
+            ["Años en la empresa", fechaIngreso ? calcularAnios(fechaIngreso, fechaSalida) : ""],
+            ["Salida", formatearFecha(fechaSalida)]
+        ]]
     ];
 
     document.querySelector("#exp-nombre").textContent = persona.nombre;
-    document.querySelector("#exp-datos").replaceChildren(
-        ...filas.flatMap(([titulo, valor]) => [crearElemento("dt", titulo), crearElemento("dd", valor)])
-    );
+    document.querySelector("#exp-datos").replaceChildren(...secciones.flatMap(crearSeccion));
     seleccionado = persona;
     document.querySelector("#btn-estado").textContent =
         persona.fechaSalida ? "Reactivar" : "Marcar inactivo";
@@ -145,6 +163,7 @@ document.querySelector("#btn-editar").addEventListener("click", () => {
     for (const campo of formulario.querySelectorAll("[name]")) {
         campo.value = editando[campo.name] || "";
     }
+    validarFechas();
     document.querySelector("#titulo-colaborador").textContent = "Editar colaborador";
     modalExpediente.close();
     modal.showModal();
@@ -153,28 +172,51 @@ document.querySelector("#btn-editar").addEventListener("click", () => {
 document.querySelector("#btn-estado").addEventListener("click", () => {
     const estaActivo = !seleccionado.fechaSalida;
     const accion = estaActivo ? "Marcar como inactivo" : "Reactivar";
+    const hoy = new Date().toLocaleDateString("en-CA");
+    if (estaActivo && seleccionado.fechaIngreso > hoy) {
+        alert("La fecha de ingreso es futura. Corrígela antes de marcarlo como inactivo.");
+        return;
+    }
     if (!confirm(`¿${accion} a ${seleccionado.nombre}?`)) return;
 
-    seleccionado.fechaSalida = estaActivo ? new Date().toLocaleDateString("en-CA") : "";
+    seleccionado.fechaSalida = estaActivo ? hoy : "";
     guardarColaboradores();
     mostrarColaboradores();
     modalExpediente.close();
 });
 const formPago = document.querySelector("#form-pago");
 
+function crearFilaPago(persona, pago) {
+    const [dia, hora] = pago.fecha.split("T");
+    const texto = `$${pago.monto.toFixed(2)} · ${formatearFecha(dia)} ${hora}`;
+    const fila = document.createElement("li");
+
+    if (pago.anulado) {
+        fila.append(crearElemento("s", texto), ` Anulado el ${formatearFecha(pago.anulado)}`);
+        return fila;
+    }
+
+    const boton = crearElemento("button", "Anular");
+    boton.type = "button";
+    boton.className = "btn-cancelar";
+    boton.addEventListener("click", () => {
+        if (!confirm(`¿Anular el pago ${texto}?`)) return;
+        pago.anulado = new Date().toLocaleDateString("en-CA");
+        guardarColaboradores();
+        mostrarPagos(persona);
+    });
+    fila.append(texto + " ", boton);
+    return fila;
+}
+
 function mostrarPagos(persona) {
     const pagos = [...(persona.pagos || [])].sort((a, b) => b.fecha.localeCompare(a.fecha));
 
-    const filas = pagos.map(pago => {
-        const [dia, hora] = pago.fecha.split("T");
-        return crearElemento("li", `$${pago.monto.toFixed(2)} · ${formatearFecha(dia)} ${hora}`);
-    });
+    const filas = pagos.map(pago => crearFilaPago(persona, pago));
+    const vigente = pagos.findIndex(pago => !pago.anulado);
 
-    if (filas.length) {
-        filas[0].className = "ultimo-pago";
-    } else {
-        filas.push(crearElemento("li", "Sin pagos registrados"));
-    }
+    if (vigente >= 0) filas[vigente].className = "ultimo-pago";
+    if (!filas.length) filas.push(crearElemento("li", "Sin pagos registrados"));
     document.querySelector("#lista-pagos").replaceChildren(...filas);
 
     // Propone la fecha y hora actuales
@@ -240,3 +282,14 @@ inputFoto.addEventListener("change", async () => {
     mostrarFoto(persona);
     inputFoto.value = "";
 });
+
+const campoIngreso = document.querySelector("#fecha-ingreso");
+const campoSalida = document.querySelector("#fecha-salida");
+
+function validarFechas() {
+    const esAnterior = campoIngreso.value && campoSalida.value && campoSalida.value < campoIngreso.value;
+    campoSalida.setCustomValidity(esAnterior ? "La salida no puede ser anterior al ingreso" : "");
+}
+
+campoIngreso.addEventListener("input", validarFechas);
+campoSalida.addEventListener("input", validarFechas);
