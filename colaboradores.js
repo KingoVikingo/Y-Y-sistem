@@ -32,8 +32,7 @@ function crearTarjeta(persona) {
     const tarjeta = document.createElement("article");
     tarjeta.className = "colaborador";
 
-    const avatar = crearElemento("span", obtenerIniciales(persona.nombre));
-    avatar.className = "avatar";
+    const avatar = crearAvatar(persona);
 
     const estado = persona.fechaSalida
         ? "Salió: " + persona.fechaSalida.split("-").reverse().join("/")
@@ -136,6 +135,7 @@ function abrirExpediente(persona) {
         persona.fechaSalida ? "Reactivar" : "Marcar inactivo";
         formPago.reset();
     mostrarPagos(persona);
+    mostrarFoto(persona);
         modalExpediente.showModal();
 }
 
@@ -192,4 +192,51 @@ formPago.addEventListener("submit", (e) => {
     guardarColaboradores();
     formPago.reset();
     mostrarPagos(seleccionado);
+});
+
+function crearAvatar(persona) {
+    const avatar = persona.foto
+        ? document.createElement("img")
+        : crearElemento("span", obtenerIniciales(persona.nombre));
+    if (persona.foto) {
+        avatar.src = persona.foto;
+        avatar.alt = "";
+    }
+    avatar.className = "avatar";
+    return avatar;
+}
+
+function mostrarFoto(persona) {
+    document.querySelector("#exp-foto").replaceChildren(crearAvatar(persona));
+}
+
+// Recorta un cuadrado al centro y lo reduce a 200x200
+async function reducirFoto(archivo) {
+    const imagen = await createImageBitmap(archivo);
+    const lado = Math.min(imagen.width, imagen.height);
+    const lienzo = document.createElement("canvas");
+    lienzo.width = lienzo.height = 200;
+    lienzo.getContext("2d").drawImage(imagen,
+        (imagen.width - lado) / 2, (imagen.height - lado) / 2, lado, lado,
+        0, 0, 200, 200);
+    return lienzo.toDataURL("image/jpeg", 0.8);
+}
+
+const inputFoto = document.querySelector("#foto");
+
+inputFoto.addEventListener("change", async () => {
+    const archivo = inputFoto.files[0];
+    if (!archivo) return;
+    const persona = seleccionado;
+
+    try {
+        persona.foto = await reducirFoto(archivo);
+    } catch {
+        alert("Ese archivo no es una imagen válida");
+        return;
+    }
+    guardarColaboradores();
+    mostrarColaboradores();
+    mostrarFoto(persona);
+    inputFoto.value = "";
 });

@@ -30,3 +30,20 @@
 .expediente dt {
     font-weight: bold;
 }
+
+img.avatar {
+    object-fit: cover;
+}
+
+.colaborador .avatar,
+.foto-perfil .avatar {
+    width: 72px;
+    height: 72px;
+}
+
+.foto-perfil {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
