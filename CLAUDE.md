@@ -5,7 +5,7 @@ Sistema de gestión para Yánez & Yánez. Aprendo mientras lo construyo.
 - Responde en español y corto.
 - Explica cada concepto y comando antes de usarlo.
 - Un paso a la vez; espera mi confirmación.
-- Déjame escribir el código y luego revísalo.
+- Edita tú los archivos después de mostrarme el plan y que yo lo apruebe.
 - No cambies archivos sin mostrarme el plan.
 
 ## Código, Tecnologías
@@ -19,7 +19,7 @@ Sistema de gestión para Yánez & Yánez. Aprendo mientras lo construyo.
   ventajas, desventajas y qué debo saber antes.
 
 ## Aprendizaje
-- Antes de darme la solución, dame una pista y déjame intentar.
+- Explica brevemente qué cambiaste y por qué.
 - Si me equivoco, explica por qué.
 - Al terminar cada paso, hazme una pregunta corta para comprobar que entendí.
 
@@ -46,4 +46,5 @@ Sistema de gestión para Yánez & Yánez. Aprendo mientras lo construyo.
 - Avísame de riesgos antes de hacer commit.
 
 ## Siguiente
-- Formulario oculto en dashboard.html (display:none + JS).
+- Guardar proveedores.
+- Conectar Supabase por etapas.
