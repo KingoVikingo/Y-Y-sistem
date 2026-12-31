@@ -134,7 +134,9 @@ function abrirExpediente(persona) {
     seleccionado = persona;
     document.querySelector("#btn-estado").textContent =
         persona.fechaSalida ? "Reactivar" : "Marcar inactivo";
-    modalExpediente.showModal();
+        formPago.reset();
+    mostrarPagos(persona);
+        modalExpediente.showModal();
 }
 
 document.querySelector("#btn-cerrar").addEventListener("click", () => modalExpediente.close());
@@ -157,4 +159,37 @@ document.querySelector("#btn-estado").addEventListener("click", () => {
     guardarColaboradores();
     mostrarColaboradores();
     modalExpediente.close();
+});
+const formPago = document.querySelector("#form-pago");
+
+function mostrarPagos(persona) {
+    const pagos = [...(persona.pagos || [])].sort((a, b) => b.fecha.localeCompare(a.fecha));
+
+    const filas = pagos.map(pago => {
+        const [dia, hora] = pago.fecha.split("T");
+        return crearElemento("li", `$${pago.monto.toFixed(2)} · ${formatearFecha(dia)} ${hora}`);
+    });
+
+    if (filas.length) {
+        filas[0].className = "ultimo-pago";
+    } else {
+        filas.push(crearElemento("li", "Sin pagos registrados"));
+    }
+    document.querySelector("#lista-pagos").replaceChildren(...filas);
+
+    // Propone la fecha y hora actuales
+    document.querySelector("#fecha-pago").value =
+        new Date().toLocaleString("sv-SE").slice(0, 16).replace(" ", "T");
+}
+
+formPago.addEventListener("submit", (e) => {
+    e.preventDefault(); // la ventana se queda abierta
+    const datos = new FormData(formPago);
+
+    seleccionado.pagos = seleccionado.pagos || [];
+    seleccionado.pagos.push({ monto: Number(datos.get("monto")), fecha: datos.get("fecha") });
+
+    guardarColaboradores();
+    formPago.reset();
+    mostrarPagos(seleccionado);
 });

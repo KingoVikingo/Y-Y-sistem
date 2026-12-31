@@ -96,6 +96,17 @@
 <dialog class="modal" id="modal-expediente" aria-labelledby="exp-nombre">
     <h2 id="exp-nombre"></h2>
     <dl class="expediente" id="exp-datos"></dl>
+    <h3>Pagos</h3>
+<ul class="pagos" id="lista-pagos"></ul>
+<form id="form-pago">
+    <label for="monto">Monto ($)</label>
+    <input id="monto" name="monto" type="number" min="0.01" step="0.01" required>
+
+    <label for="fecha-pago">Fecha y hora</label>
+    <input id="fecha-pago" name="fecha" type="datetime-local" required>
+
+    <button type="submit" class="btn-guardar">Registrar pago</button>
+</form>
     <div class="modal-botones">
         <button type="button" class="btn-cancelar" id="btn-estado"></button>
 <button type="button" class="btn-guardar" id="btn-editar">Editar</button>
