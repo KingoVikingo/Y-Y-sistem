@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colaboradores - Y&Y</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="colaboradores.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <h2>Y&Y-Sistem</h2>
+        <nav>
+            <a href="dashboard.html">🏠 Inicio</a>
+            <a href="colaboradores.html">👥 Colaboradores</a>
+        </nav>
+    </aside>
+
+    <div class="principal">
+        <main class="contenido">
+<div class="seccion-header">
+    <h1>Colaboradores</h1>
+    <button type="button" class="btn-crear" id="btn-agregar">+ Agregar colaborador</button>
+</div>
+    <p>Activos: <strong id="contador">0</strong></p>
+    <div class="colaboradores" id="lista-activos"></div>
+
+    <h2>Historial</h2>
+    <div class="colaboradores" id="lista-historial"></div>
+</main>
+    </div>
+    <dialog class="modal" id="modal-colaborador" aria-labelledby="titulo-colaborador">
+    <form method="dialog" id="form-colaborador">
+        <h2 id="titulo-colaborador">Nuevo colaborador</h2>
+
+        <label for="nombre">Nombre completo *</label>
+        <input id="nombre" name="nombre" type="text" maxlength="100" pattern=".*\S.*" autocomplete="off" required>
+
+        <label for="cedula">Cédula *</label>
+        <input id="cedula" name="cedula" type="text" inputmode="numeric" pattern="[0-9]{6,12}" title="Entre 6 y 12 números" autocomplete="off" required>
+
+        <label for="celular">Celular *</label>
+        <input id="celular" name="celular" type="tel" pattern="[0-9]{7,15}" title="Entre 7 y 15 números" autocomplete="off" required>
+
+        <label for="cargo">Cargo *</label>
+        <input id="cargo" name="cargo" type="text" maxlength="50" pattern=".*\S.*" autocomplete="off" required>
+
+        <div class="modal-botones">
+            <button type="button" class="btn-cancelar" id="btn-cancelar">Cancelar</button>
+            <button type="submit" class="btn-guardar">Guardar</button>
+        </div>
+    </form>
+</dialog>
+<script src="colaboradores.js"></script>
+</body>
+</html>
