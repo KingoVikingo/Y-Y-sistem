@@ -51,6 +51,27 @@
 <input id="fecha-ingreso" name="fechaIngreso" type="date">
 <label for="fecha-salida">Fecha de salida (solo si ya no trabaja)</label>
 <input id="fecha-salida" name="fechaSalida" type="date">
+<label for="estado-civil">Estado civil</label>
+<select id="estado-civil" name="estadoCivil">
+    <option value="">Selecciona</option>
+    <option>Soltero/a</option>
+    <option>Casado/a</option>
+    <option>Unión libre</option>
+    <option>Divorciado/a</option>
+    <option>Viudo/a</option>
+</select>
+
+<label for="direccion">Dirección de domicilio</label>
+<input id="direccion" name="direccion" type="text" maxlength="200" autocomplete="off">
+
+<label for="correo">Correo electrónico</label>
+<input id="correo" name="correo" type="email" autocomplete="off">
+
+<label for="emergencia-nombre">Contacto de emergencia: nombre</label>
+<input id="emergencia-nombre" name="emergenciaNombre" type="text" maxlength="100" autocomplete="off">
+
+<label for="emergencia-telefono">Contacto de emergencia: teléfono</label>
+<input id="emergencia-telefono" name="emergenciaTelefono" type="tel" pattern="[0-9]{7,15}" title="Entre 7 y 15 números" autocomplete="off">
 <div class="modal-botones">
             <button type="button" class="btn-cancelar" id="btn-cancelar">Cancelar</button>
             <button type="submit" class="btn-guardar">Guardar</button>
