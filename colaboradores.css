@@ -19,3 +19,14 @@
 .principal {
     overflow-y: auto;
 }
+
+.expediente {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 8px 16px;
+    margin: 16px 0;
+}
+
+.expediente dt {
+    font-weight: bold;
+}

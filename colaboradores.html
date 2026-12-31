@@ -44,12 +44,23 @@
 
         <label for="cargo">Cargo *</label>
         <input id="cargo" name="cargo" type="text" maxlength="50" pattern=".*\S.*" autocomplete="off" required>
+<label for="fecha-nacimiento">Fecha de nacimiento</label>
+<input id="fecha-nacimiento" name="fechaNacimiento" type="date">
 
+<label for="fecha-ingreso">Fecha de ingreso</label>
+<input id="fecha-ingreso" name="fechaIngreso" type="date">
         <div class="modal-botones">
             <button type="button" class="btn-cancelar" id="btn-cancelar">Cancelar</button>
             <button type="submit" class="btn-guardar">Guardar</button>
         </div>
     </form>
+</dialog>
+<dialog class="modal" id="modal-expediente" aria-labelledby="exp-nombre">
+    <h2 id="exp-nombre"></h2>
+    <dl class="expediente" id="exp-datos"></dl>
+    <div class="modal-botones">
+        <button type="button" class="btn-cancelar" id="btn-cerrar">Cerrar</button>
+    </div>
 </dialog>
 <script src="colaboradores.js"></script>
 </body>

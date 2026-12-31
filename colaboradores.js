@@ -44,6 +44,11 @@ function crearTarjeta(persona) {
         crearElemento("h3", persona.nombre),
         crearElemento("p", persona.cargo + " · " + estado)
     );
+        const boton = crearElemento("button", "Ver expediente");
+    boton.type = "button";
+    boton.className = "btn-cancelar";
+    boton.addEventListener("click", () => abrirExpediente(persona));
+    tarjeta.append(boton);
     return tarjeta;
 }
 
@@ -72,9 +77,48 @@ formulario.addEventListener("submit", () => {
         cedula: datos.get("cedula"),
         celular: datos.get("celular"),
         cargo: datos.get("cargo").trim(),
+        fechaNacimiento: datos.get("fechaNacimiento"),
+        fechaIngreso: datos.get("fechaIngreso"),
         fechaSalida: ""
     });
     guardarColaboradores();
     mostrarColaboradores();
     formulario.reset();
 });
+
+const modalExpediente = document.querySelector("#modal-expediente");
+
+function calcularAnios(desde, hasta) {
+    const inicio = new Date(desde + "T00:00");
+    const fin = hasta ? new Date(hasta + "T00:00") : new Date();
+    let anios = fin.getFullYear() - inicio.getFullYear();
+    const faltaCumplir = fin.getMonth() < inicio.getMonth() ||
+        (fin.getMonth() === inicio.getMonth() && fin.getDate() < inicio.getDate());
+    return faltaCumplir ? anios - 1 : anios;
+}
+
+function formatearFecha(fecha) {
+    return fecha ? fecha.split("-").reverse().join("/") : "—";
+}
+
+function abrirExpediente(persona) {
+    const { fechaNacimiento, fechaIngreso, fechaSalida } = persona;
+    const filas = [
+        ["Cédula", persona.cedula || "—"],
+        ["Fecha de nacimiento", formatearFecha(fechaNacimiento)],
+        ["Edad", fechaNacimiento ? calcularAnios(fechaNacimiento) + " años" : "—"],
+        ["Celular", persona.celular || "—"],
+        ["Cargo", persona.cargo],
+        ["Ingreso", formatearFecha(fechaIngreso)],
+        ["Años en la empresa", fechaIngreso ? calcularAnios(fechaIngreso, fechaSalida) : "—"],
+        ["Salida", formatearFecha(fechaSalida)]
+    ];
+
+    document.querySelector("#exp-nombre").textContent = persona.nombre;
+    document.querySelector("#exp-datos").replaceChildren(
+        ...filas.flatMap(([titulo, valor]) => [crearElemento("dt", titulo), crearElemento("dd", valor)])
+    );
+    modalExpediente.showModal();
+}
+
+document.querySelector("#btn-cerrar").addEventListener("click", () => modalExpediente.close());
