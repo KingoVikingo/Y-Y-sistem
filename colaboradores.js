@@ -119,6 +119,8 @@ function abrirExpediente(persona) {
         ["Teléfono de emergencia", persona.emergenciaTelefono || "—"],
         ["Estado civil", persona.estadoCivil || "—"],
         ["Dirección", persona.direccion || "—"],
+                ["Tipo de sangre", persona.tipoSangre || "—"],
+        ["Condiciones o alergias", persona.alergias || "—"],
         ["Cargo", persona.cargo],
         ["Ingreso", formatearFecha(fechaIngreso)],
         ["Años en la empresa", fechaIngreso ? calcularAnios(fechaIngreso, fechaSalida) : "—"],

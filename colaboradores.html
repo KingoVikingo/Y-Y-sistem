@@ -72,6 +72,21 @@
 
 <label for="emergencia-telefono">Contacto de emergencia: teléfono</label>
 <input id="emergencia-telefono" name="emergenciaTelefono" type="tel" pattern="[0-9]{7,15}" title="Entre 7 y 15 números" autocomplete="off">
+<label for="tipo-sangre">Tipo de sangre</label>
+<select id="tipo-sangre" name="tipoSangre">
+    <option value="">No registrado</option>
+    <option>O+</option>
+    <option>O-</option>
+    <option>A+</option>
+    <option>A-</option>
+    <option>B+</option>
+    <option>B-</option>
+    <option>AB+</option>
+    <option>AB-</option>
+</select>
+
+<label for="alergias">Condiciones o alergias</label>
+<input id="alergias" name="alergias" type="text" maxlength="300" autocomplete="off">
 <div class="modal-botones">
             <button type="button" class="btn-cancelar" id="btn-cancelar">Cancelar</button>
             <button type="submit" class="btn-guardar">Guardar</button>
