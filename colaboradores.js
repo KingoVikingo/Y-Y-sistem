@@ -69,21 +69,27 @@ const formulario = document.querySelector("#form-colaborador");
 document.querySelector("#btn-agregar").addEventListener("click", () => modal.showModal());
 document.querySelector("#btn-cancelar").addEventListener("click", () => modal.close());
 
-formulario.addEventListener("submit", () => {
-    const datos = new FormData(formulario);
+let seleccionado = null; // persona del expediente abierto
+let editando = null;     // null significa que es alguien nuevo
 
-    colaboradores.push({
-        nombre: datos.get("nombre").trim(),
-        cedula: datos.get("cedula"),
-        celular: datos.get("celular"),
-        cargo: datos.get("cargo").trim(),
-        fechaNacimiento: datos.get("fechaNacimiento"),
-        fechaIngreso: datos.get("fechaIngreso"),
-        fechaSalida: ""
-    });
+formulario.addEventListener("submit", () => {
+    const datos = Object.fromEntries(new FormData(formulario));
+    datos.nombre = datos.nombre.trim();
+    datos.cargo = datos.cargo.trim();
+
+    if (editando) {
+        Object.assign(editando, datos);
+    } else {
+        colaboradores.push(datos);
+    }
     guardarColaboradores();
     mostrarColaboradores();
+});
+
+modal.addEventListener("close", () => {
+    editando = null;
     formulario.reset();
+    document.querySelector("#titulo-colaborador").textContent = "Nuevo colaborador";
 });
 
 const modalExpediente = document.querySelector("#modal-expediente");
@@ -118,7 +124,30 @@ function abrirExpediente(persona) {
     document.querySelector("#exp-datos").replaceChildren(
         ...filas.flatMap(([titulo, valor]) => [crearElemento("dt", titulo), crearElemento("dd", valor)])
     );
+    seleccionado = persona;
+    document.querySelector("#btn-estado").textContent =
+        persona.fechaSalida ? "Reactivar" : "Marcar inactivo";
     modalExpediente.showModal();
 }
 
 document.querySelector("#btn-cerrar").addEventListener("click", () => modalExpediente.close());
+document.querySelector("#btn-editar").addEventListener("click", () => {
+    editando = seleccionado;
+    for (const campo of formulario.querySelectorAll("[name]")) {
+        campo.value = editando[campo.name] || "";
+    }
+    document.querySelector("#titulo-colaborador").textContent = "Editar colaborador";
+    modalExpediente.close();
+    modal.showModal();
+});
+
+document.querySelector("#btn-estado").addEventListener("click", () => {
+    const estaActivo = !seleccionado.fechaSalida;
+    const accion = estaActivo ? "Marcar como inactivo" : "Reactivar";
+    if (!confirm(`¿${accion} a ${seleccionado.nombre}?`)) return;
+
+    seleccionado.fechaSalida = estaActivo ? new Date().toLocaleDateString("en-CA") : "";
+    guardarColaboradores();
+    mostrarColaboradores();
+    modalExpediente.close();
+});

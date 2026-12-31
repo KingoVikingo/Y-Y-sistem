@@ -49,7 +49,9 @@
 
 <label for="fecha-ingreso">Fecha de ingreso</label>
 <input id="fecha-ingreso" name="fechaIngreso" type="date">
-        <div class="modal-botones">
+<label for="fecha-salida">Fecha de salida (solo si ya no trabaja)</label>
+<input id="fecha-salida" name="fechaSalida" type="date">
+<div class="modal-botones">
             <button type="button" class="btn-cancelar" id="btn-cancelar">Cancelar</button>
             <button type="submit" class="btn-guardar">Guardar</button>
         </div>
@@ -59,6 +61,8 @@
     <h2 id="exp-nombre"></h2>
     <dl class="expediente" id="exp-datos"></dl>
     <div class="modal-botones">
+        <button type="button" class="btn-cancelar" id="btn-estado"></button>
+<button type="button" class="btn-guardar" id="btn-editar">Editar</button>
         <button type="button" class="btn-cancelar" id="btn-cerrar">Cerrar</button>
     </div>
 </dialog>
