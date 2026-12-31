@@ -4,6 +4,7 @@ const modal = document.querySelector("#modal-proveedor");
 
 links.forEach(function (link) {
     link.addEventListener("click", function (e) {
+        if (link.getAttribute("href") !== "#") return;
         e.preventDefault();
         const seccion = link.textContent;
 

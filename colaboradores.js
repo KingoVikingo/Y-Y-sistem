@@ -1,9 +1,22 @@
-// Datos de ejemplo. fechaSalida vacía significa que sigue trabajando.
-const colaboradores = [
+const CLAVE = "colaboradores";
+
+// Datos de ejemplo: solo se usan si todavía no hay nada guardado.
+const EJEMPLOS = [
     { nombre: "Ana Ejemplo", cargo: "Cajera", fechaSalida: "" },
     { nombre: "Luis Prueba", cargo: "Bodeguero", fechaSalida: "" },
     { nombre: "María Demo", cargo: "Vendedora", fechaSalida: "2026-03-15" }
 ];
+
+function cargarColaboradores() {
+    const guardado = localStorage.getItem(CLAVE);
+    return guardado ? JSON.parse(guardado) : EJEMPLOS;
+}
+
+function guardarColaboradores() {
+    localStorage.setItem(CLAVE, JSON.stringify(colaboradores));
+}
+
+const colaboradores = cargarColaboradores();
 
 function obtenerIniciales(nombre) {
     return nombre.split(" ").map(palabra => palabra[0]).slice(0, 2).join("");
@@ -61,7 +74,7 @@ formulario.addEventListener("submit", () => {
         cargo: datos.get("cargo").trim(),
         fechaSalida: ""
     });
-
+    guardarColaboradores();
     mostrarColaboradores();
     formulario.reset();
 });
